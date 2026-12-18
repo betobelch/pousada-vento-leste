@@ -1,0 +1,83 @@
+{
+  "prefixo": "ventoleste",
+  "roteiros": [
+    { "nome": "01-inicio-primeira-visita", "url": "/", "consentimento": false, "inteira": false },
+    { "nome": "02-inicio", "url": "/" },
+    { "nome": "03-suites", "url": "/suites" },
+    { "nome": "04-experiencias", "url": "/experiencias" },
+    { "nome": "05-guia", "url": "/blog" },
+    { "nome": "06-artigo", "url": "/blog/quando-ir-a-itacare" },
+    { "nome": "07-reservas", "url": "/reservas?suite=suite-mar" },
+    {
+      "nome": "08-reserva-enviada",
+      "url": "/reservas?suite=bangalo&utm_source=instagram&utm_medium=social&utm_campaign=verao-2027",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }; f.entrada.value = d(30); f.entrada.dispatchEvent(new Event('change', { bubbles: true })); f.saida.value = d(34); f.saida.dispatchEvent(new Event('change', { bubbles: true })); f.nome.value = 'Marina Costa'; f.email.value = 'marina@exemplo.example'; f.whatsapp.value = '(11) 99999-0000'; f.consentimento.click(); f.requestSubmit(); window.scrollTo(0, f.querySelector('.formulario__status').getBoundingClientRect().top + scrollY - innerHeight + 200); return true; })()"
+      ]
+    },
+    {
+      "nome": "09-reserva-validacao",
+      "url": "/reservas?suite=suite-jardim",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); f.adultos.value = '3'; f.adultos.dispatchEvent(new Event('change', { bubbles: true })); f.requestSubmit(); window.scrollTo(0, f.getBoundingClientRect().top + scrollY - 90); return true; })()"
+      ]
+    },
+    { "nome": "10-bastidores-proposta", "url": "/?bastidores=proposta", "inteira": false },
+    { "nome": "11-bastidores-dados-suites", "url": "/suites?bastidores=dados", "inteira": false },
+    { "nome": "12-bastidores-dados-artigo", "url": "/blog/como-chegar-a-itacare?bastidores=dados", "inteira": false },
+    {
+      "nome": "13-bastidores-medicao",
+      "url": "/reservas?suite=suite-mar&utm_source=newsletter&utm_medium=email&utm_campaign=verao-2027",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }; f.entrada.value = d(20); f.entrada.dispatchEvent(new Event('change', { bubbles: true })); f.saida.value = d(23); f.saida.dispatchEvent(new Event('change', { bubbles: true })); f.nome.value = 'Marina Costa'; f.email.value = 'marina@exemplo.example'; f.whatsapp.value = '(11) 99999-0000'; f.consentimento.click(); f.requestSubmit(); window.abrirBastidores('medicao'); return true; })()"
+      ]
+    }
+  ],
+  "verificacoes": [
+    {
+      "nome": "Pedido de reserva envia generate_lead com valor estimado e UTM (4 noites no Bangalô = R$ 3.920)",
+      "url": "/reservas?suite=bangalo&utm_source=instagram&utm_medium=social&utm_campaign=verao-2027",
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }; f.entrada.value = d(30); f.entrada.dispatchEvent(new Event('change', { bubbles: true })); f.saida.value = d(34); f.saida.dispatchEvent(new Event('change', { bubbles: true })); f.nome.value = 'Ana'; f.email.value = 'ana@x.example'; f.whatsapp.value = '(11) 99999-0000'; f.consentimento.click(); f.requestSubmit(); return true; })()"],
+      "confere": "window.registroMedicao.some((r) => r.canal === 'ga' && r.nome === 'generate_lead' && r.dados.value === 3920 && r.dados.currency === 'BRL' && r.dados.origem === 'instagram') && window.registroMedicao.some((r) => r.canal === 'meta' && r.nome === 'Lead')"
+    },
+    {
+      "nome": "Busca da página inicial preenche a reserva",
+      "url": "/reservas?entrada=2099-01-10&saida=2099-01-14&adultos=3",
+      "confere": "document.getElementById('r-entrada').value === '2099-01-10' && document.getElementById('r-saida').value === '2099-01-14' && document.getElementById('r-adultos').value === '3' && document.querySelector('[data-resumo=\"periodo\"]').textContent.includes('4 noites')"
+    },
+    {
+      "nome": "Capacidade da suíte é respeitada (3 adultos na Suíte Jardim)",
+      "url": "/reservas?suite=suite-jardim",
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); f.adultos.value = '3'; f.adultos.dispatchEvent(new Event('change', { bubbles: true })); f.requestSubmit(); return true; })()"],
+      "confere": "document.getElementById('r-suite').getAttribute('aria-invalid') === 'true' && document.querySelector('#r-suite ~ .campo__erro').textContent.includes('até 2 pessoas')"
+    },
+    {
+      "nome": "Datas no passado são recusadas",
+      "url": "/reservas",
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); f.entrada.value = '2020-01-01'; f.requestSubmit(); return true; })()"],
+      "confere": "document.getElementById('r-entrada').getAttribute('aria-invalid') === 'true'"
+    },
+    {
+      "nome": "Sem consentimento, nada vai para GA4 ou Meta",
+      "url": "/reservas",
+      "consentimento": false,
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"reserva\"]'); const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }; f.entrada.value = d(30); f.entrada.dispatchEvent(new Event('change', { bubbles: true })); f.saida.value = d(32); f.saida.dispatchEvent(new Event('change', { bubbles: true })); f.nome.value = 'Ana'; f.email.value = 'ana@x.example'; f.whatsapp.value = '(11) 99999-0000'; f.consentimento.click(); f.requestSubmit(); return true; })()"],
+      "confere": "!window.registroMedicao.some((r) => r.canal !== 'sis') && !!document.querySelector('.consentimento')"
+    },
+    {
+      "nome": "Painel lê os blocos JSON-LD do artigo, todos válidos",
+      "url": "/blog/como-chegar-a-itacare",
+      "acoes": ["window.abrirBastidores('dados'); true"],
+      "confere": "document.querySelectorAll('.bastidores__bloco').length === 3 && !document.querySelector('.bastidores__aviso')"
+    },
+    {
+      "nome": "Painel lê as 4 suítes (HotelRoom), todas válidas",
+      "url": "/suites",
+      "acoes": ["window.abrirBastidores('dados'); true"],
+      "confere": "document.querySelectorAll('.bastidores__bloco').length === 4 && !document.querySelector('.bastidores__aviso')"
+    }
+  ]
+}
