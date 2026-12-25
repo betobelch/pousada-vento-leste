@@ -6,7 +6,7 @@ export const SITE = {
   url: 'https://pousada-vento-leste.bittracos.workers.dev',
   nome: 'Pousada Vento Leste',
   nomeCurto: 'Vento Leste',
-  slogan: 'Pousada pé na areia em Itacaré, Bahia',
+  slogan: 'Pousada em Itacaré, Bahia, a 300 m da praia',
   resumo:
     'A Pousada Vento Leste é uma pousada de 12 suítes em Itacaré, no sul da Bahia, a 300 metros da Praia da Ribeira. Café da manhã incluído, piscina, jardim com redes e passeios organizados pela própria equipe.',
   fundacao: '2011',

@@ -30,7 +30,7 @@ node gerar.mjs                 # gera o site em public/
 node servidor.mjs              # abre em http://localhost:8080
 node ferramentas/validar.mjs   # auditoria de SEO técnico
 node ferramentas/capturas.mjs  # capturas em capturas/ + testes do fluxo (usa Edge ou Chrome)
-node ferramentas/imagens.mjs   # refaz logo, capas dos artigos e ilustrações das suítes
+node ferramentas/imagens.mjs   # refaz logo, capas dos artigos e imagens das suítes (cenas em src/imagens/cenas.mjs)
 ```
 
 Roteiro sugerido: na página inicial, escolha datas e clique em **Consultar**; a reserva abre preenchida. Escolha o Bangalô, envie e abra **Bastidores → Medição e UTM** para ver o `generate_lead` com o valor estimado. Depois abra um artigo e mostre **Dados estruturados**.

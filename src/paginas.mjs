@@ -3,6 +3,7 @@
 import { SITE, SUITES, EXPERIENCIAS, COMODIDADES, enderecoEmLinha } from './dados.mjs';
 import { ARTIGOS, AUTORA } from './artigos.mjs';
 import { esc, url, icone, faq, reais, ID_ORG } from './layout.mjs';
+import { cenaCosta, cenaSuite, cenaArtigo, vento } from './imagens/cenas.mjs';
 
 const hora = (h) => h.replace(':00', 'h');
 const dataBr = (iso) => new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Bahia' });
@@ -39,48 +40,7 @@ const FAQ_RESERVAS = [
 
 /* ---------- Ilustrações ---------- */
 
-const ilustracaoCosta = `
-<svg class="heroi__ilustracao" viewBox="0 0 560 460" role="img" aria-label="Ilustração de uma praia com coqueiros, mar e o sol, com a pousada ao fundo">
-  <defs>
-    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b8"/><stop offset="1" stop-color="#fff4e2"/></linearGradient>
-    <clipPath id="recorte"><rect width="560" height="460" rx="40"/></clipPath>
-  </defs>
-  <g clip-path="url(#recorte)">
-    <rect width="560" height="460" fill="url(#ceu)"/>
-    <circle cx="400" cy="150" r="70" fill="#f2b544"/>
-    <path d="M0 250c60-30 120-40 190-20l70 20 60-30c70-30 150-20 240 15v265H0Z" fill="#3f8fa3" opacity=".35"/>
-    <path d="M0 270h560v190H0Z" fill="#1f7389"/>
-    <path d="M0 292c35-12 70-12 105 0s70 12 105 0 70-12 105 0 70 12 105 0 70-12 140 0" fill="none" stroke="#bfe6ec" stroke-width="5" stroke-linecap="round"/>
-    <path d="M30 326c35-12 70-12 105 0s70 12 105 0 70-12 105 0 70 12 105 0 60-10 110-4" fill="none" stroke="#8fd0dc" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-    <path d="M0 360c120-30 260-34 380-12s140 24 180 18v94H0Z" fill="#f6dcae"/>
-    <path d="M0 392c150-24 330-22 560 6v62H0Z" fill="#efcf98"/>
-    <g fill="#fffaf2" stroke="#12303a" stroke-width="4" stroke-linejoin="round">
-      <path d="M196 268v-46l40-26 40 26v46Z"/>
-    </g>
-    <path d="M190 224l46-31 46 31" fill="none" stroke="#e4644a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="226" y="240" width="20" height="28" rx="10" fill="#12303a"/>
-    <g stroke="#12303a" stroke-width="7" stroke-linecap="round" fill="none"><path d="M110 380c4-60 14-120 40-170"/><path d="M470 388c-8-56-6-104 12-150"/></g>
-    <g fill="#2e7d57">
-      <path d="M150 210c-30-12-62-8-86 12 30-4 56 0 86-12Z"/><path d="M150 210c-8-30-30-50-62-56 22 18 38 34 62 56Z"/><path d="M150 210c18-28 46-40 80-36-28 10-52 20-80 36Z"/><path d="M150 210c28-8 58 2 76 24-28-10-50-16-76-24Z"/>
-      <path d="M482 238c-26-16-58-16-84 0 30 0 56 4 84 0Z"/><path d="M482 238c6-30 28-50 60-54-22 16-40 32-60 54Z"/><path d="M482 238c-10-28-34-44-66-46 24 14 44 28 66 46Z"/>
-    </g>
-  </g>
-</svg>`;
-
-function ilustracaoSuite(s) {
-  return `<svg class="suite__ilustracao" viewBox="0 0 400 260" role="img" aria-label="Ilustração da ${esc(s.nome)}">
-  <rect width="400" height="260" fill="${s.cor}" opacity=".22"/>
-  <path d="M150 196V92a50 50 0 0 1 100 0v104Z" fill="#bfe6ec"/>
-  <path d="M150 150h100v46H150Z" fill="#1f7389"/>
-  <circle cx="226" cy="104" r="14" fill="#f2b544"/>
-  <path d="M150 196V92a50 50 0 0 1 100 0v104" fill="none" stroke="#12303a" stroke-width="5"/>
-  <rect x="70" y="176" width="260" height="44" rx="10" fill="#fffaf2" stroke="#12303a" stroke-width="5"/>
-  <rect x="86" y="160" width="70" height="26" rx="10" fill="#fff" stroke="#12303a" stroke-width="4"/>
-  <rect x="244" y="160" width="70" height="26" rx="10" fill="#fff" stroke="#12303a" stroke-width="4"/>
-  <path d="M70 202h260" stroke="${s.cor}" stroke-width="12"/>
-  <path d="M84 220v18M316 220v18" stroke="#12303a" stroke-width="6" stroke-linecap="round"/>
-</svg>`;
-}
+const ilustracaoSuite = (s) => cenaSuite(s.id, { classe: 'suite__ilustracao', rotulo: `Ilustração da ${esc(s.nome)}` });
 
 /* ---------- Partes reutilizadas ---------- */
 
@@ -90,7 +50,7 @@ const campoUtm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_c
 const ctaFinal = `
 <section class="cta-final">
   <div class="limite cta-final__caixa">
-    <div><h2>Sua varanda com rede já está esperando</h2><p>Mande as datas e confirmamos a disponibilidade em até 2 horas, no horário de atendimento.</p></div>
+    <div><h2>Quando você quer vir?</h2><p>Mande as datas e confirmamos a disponibilidade em até 2 horas, no horário de atendimento.</p></div>
     <div class="cta-final__acoes">
       <a class="botao botao--sol" href="/reservas" data-evento="cta_rodape">Pedir reserva</a>
       <a class="botao botao--contorno-claro" href="https://wa.me/${SITE.whatsapp}" rel="noopener" data-evento="whatsapp">WhatsApp</a>
@@ -101,7 +61,7 @@ const ctaFinal = `
 const cartaoArtigo = (a) => `
 <li class="artigo-cartao">
   <a href="/blog/${a.slug}">
-    <img src="/img/artigos/${a.slug}-16x9.png" alt="" width="1600" height="900" loading="lazy">
+    ${cenaArtigo(a.slug, { classe: 'artigo-cartao__cena' })}
     <span class="artigo-cartao__meta">${a.leitura} min de leitura</span>
     <h3>${esc(a.titulo)}</h3>
     <p>${esc(a.descricao)}</p>
@@ -127,7 +87,7 @@ function inicio() {
   const f = faq({ itens: FAQ_INICIO, caminho, intro: 'O que os hóspedes mais perguntam antes de reservar.' });
   return {
     caminho,
-    titulo: 'Pousada Vento Leste: pousada pé na areia em Itacaré, BA',
+    titulo: 'Pousada Vento Leste: pousada em Itacaré, Bahia',
     tituloSocial: 'Pousada Vento Leste · Itacaré',
     descricao: 'Pousada com 12 suítes em Itacaré, a 300 m da Praia da Ribeira. Café da manhã incluído, piscina, jardim com redes e passeios. Peça sua reserva.',
     prioridade: '1.0',
@@ -136,11 +96,11 @@ function inicio() {
     scripts: ['/js/reservas.js'],
     corpo: `
 <section class="heroi">
-  <div class="limite heroi__grade">
+  ${cenaCosta({ classe: 'heroi__cena', rotulo: 'Fim de tarde em Itacaré: a pousada, dois coqueiros com uma rede e o mar' })}
+  <div class="limite">
     <div class="heroi__texto">
-      <p class="sobretitulo">Itacaré · Bahia · desde ${SITE.fundacao}</p>
-      <h1>Pousada pé na areia a 300 m da Praia da Ribeira</h1>
-      <p class="heroi__lead">${SITE.suites} suítes entre coqueiros, café da manhã com frutas da região e uma equipe que conhece cada trilha de Itacaré.</p>
+      <h1>Pousada em Itacaré, a 300 m da Praia da Ribeira</h1>
+      <p class="heroi__lead">${SITE.suites} suítes entre coqueiros, café da manhã com frutas da região e uma equipe que conhece cada trilha da região. Desde ${SITE.fundacao}.</p>
       <form class="busca" action="/reservas" method="get" aria-label="Consultar datas">
         <div class="busca__campo"><label for="b-entrada">Entrada</label><input id="b-entrada" name="entrada" type="date" required></div>
         <div class="busca__campo"><label for="b-saida">Saída</label><input id="b-saida" name="saida" type="date" required></div>
@@ -148,23 +108,21 @@ function inicio() {
         <button class="botao" type="submit" data-evento="cta_consultar_datas">Consultar</button>
       </form>
     </div>
-    ${ilustracaoCosta}
   </div>
 </section>
 
 <section class="destaques" aria-label="Destaques da pousada">
   <ul class="limite destaques__lista">
-    <li>${icone('onda')}<div><strong>300 m da praia</strong><span>Ribeira, com sombra e rio</span></div></li>
-    <li>${icone('cafe')}<div><strong>Café incluído</strong><span>Das 7h30 às 10h30</span></div></li>
-    <li>${icone('folha')}<div><strong>Jardim e piscina</strong><span>Redes e espreguiçadeiras</span></div></li>
-    <li>${icone('trilha')}<div><strong>Passeios</strong><span>Organizados pela recepção</span></div></li>
+    <li><div><strong>300 m da praia</strong><span>Ribeira, com sombra e rio</span></div></li>
+    <li><div><strong>Café incluído</strong><span>Das 7h30 às 10h30</span></div></li>
+    <li><div><strong>Jardim e piscina</strong><span>Redes e espreguiçadeiras</span></div></li>
+    <li><div><strong>Passeios</strong><span>Organizados pela recepção</span></div></li>
   </ul>
 </section>
 
 <section class="secao">
   <div class="limite">
     <div class="secao__cabeca">
-      <p class="sobretitulo">Suítes</p>
       <h2>Quatro jeitos de acordar em Itacaré</h2>
       <p class="resumo-direto"><strong>Em resumo:</strong> ${esc(SITE.resumo)}</p>
     </div>
@@ -175,7 +133,7 @@ function inicio() {
 <section class="secao secao--mar">
   <div class="limite experiencias-chamada">
     <div>
-      <p class="sobretitulo sobretitulo--sol">Experiências</p>
+      ${vento('vento--sol')}
       <h2>Trilhas, rio, cacau e ondas</h2>
       <p>A recepção monta o roteiro com guias locais credenciados, de acordo com a maré e o clima de cada dia.</p>
       <a class="botao botao--sol" href="/experiencias">Ver as 6 experiências</a>
@@ -187,7 +145,7 @@ function inicio() {
 <section class="secao">
   <div class="limite">
     <div class="secao__cabeca secao__cabeca--linha">
-      <div><p class="sobretitulo">Guia de Itacaré</p><h2>Antes de fazer as malas</h2></div>
+      <div><h2>Antes de fazer as malas</h2></div>
       <a class="link-seta" href="/blog">Todos os artigos ${icone('seta')}</a>
     </div>
     <ul class="artigos-grade">${ARTIGOS.map(cartaoArtigo).join('')}</ul>
@@ -243,7 +201,6 @@ function suites() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Suítes</p>
     <h1>Suítes com varanda, café incluído e ar-condicionado</h1>
     <p class="cabeca-pagina__lead">São ${SITE.suites} suítes em quatro categorias, todas com Wi-Fi, frigobar, enxoval de praia e café da manhã. Os valores abaixo são diárias a partir de, na baixa temporada.</p>
     <nav class="sumario" aria-label="Suítes nesta página"><ul>${SUITES.map((s) => `<li><a href="#${s.id}">${esc(s.nome)}</a></li>`).join('')}</ul></nav>
@@ -314,16 +271,14 @@ function experiencias() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Experiências</p>
     <h1>Passeios em Itacaré organizados pela pousada</h1>
     <p class="cabeca-pagina__lead">Trabalhamos com guias e agências locais credenciados. Você paga o mesmo preço que pagaria direto a eles, e a recepção cuida dos horários, da maré e do transporte.</p>
   </div>
 </section>
 <div class="limite">
   <ul class="experiencias">
-    ${EXPERIENCIAS.map((x, i) => `
+    ${EXPERIENCIAS.map((x) => `
     <li class="experiencia" id="${x.id}">
-      <span class="experiencia__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <h2>${esc(x.titulo)}</h2>
       <p>${esc(x.resumo)}</p>
       <p class="experiencia__meta">${icone('relogio')} ${esc(x.duracao)} <span aria-hidden="true">·</span> ${esc(x.nivel)}</p>
@@ -358,7 +313,6 @@ function blog() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Guia de Itacaré</p>
     <h1>Dicas de viagem de quem mora em Itacaré</h1>
     <p class="cabeca-pagina__lead">Artigos escritos pela equipe da pousada para ajudar você a planejar a viagem: a melhor época, como chegar e o que fazer.</p>
   </div>
@@ -412,7 +366,7 @@ function artigo(a) {
     <h1>${esc(a.titulo)}</h1>
     <p class="artigo__autoria">Por <strong>${esc(AUTORA.nome)}</strong>, ${esc(AUTORA.descricao)} · Publicado em <time datetime="${a.publicado}">${dataBr(a.publicado)}</time> · Atualizado em <time datetime="${a.atualizado}">${dataBr(a.atualizado)}</time></p>
   </header>
-  <div class="limite artigo__imagem artigo__imagem--estreita"><img src="/img/artigos/${a.slug}-16x9.png" alt="Capa do artigo: ${esc(a.titulo)}" width="1600" height="900"></div>
+  <div class="limite artigo__imagem artigo__imagem--estreita">${cenaArtigo(a.slug, { classe: 'artigo__cena', rotulo: `Ilustração do artigo ${esc(a.titulo)}` })}</div>
   <div class="limite artigo__grade">
     <aside class="artigo__sumario" aria-label="Neste artigo">
       <p>Neste artigo</p>
@@ -453,14 +407,13 @@ function reservas() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Reservas</p>
     <h1>Peça sua reserva</h1>
     <p class="cabeca-pagina__lead">Preencha as datas e confirmamos a disponibilidade em até 2 horas pelo WhatsApp, das 8h às 20h. Nada é cobrado agora.</p>
   </div>
 </section>
 <section class="secao secao--sem-topo">
   <div class="limite reserva__grade">
-    <form class="formulario formulario--cartao" data-formulario="reserva" data-ga4="generate_lead" data-meta="Lead" data-sucesso-titulo="Pedido recebido, {nome}!" data-sucesso-texto="Vamos confirmar a disponibilidade pelo WhatsApp em até 2 horas." novalidate>
+    <form class="formulario formulario--cartao" data-formulario="reserva" data-ga4="generate_lead" data-meta="Lead" data-sucesso-titulo="Pedido recebido, {nome}" data-sucesso-texto="Vamos confirmar a disponibilidade pelo WhatsApp em até 2 horas." novalidate>
       <fieldset class="formulario__grupo">
         <legend>Sua estadia</legend>
         <div class="formulario__linha">
@@ -551,6 +504,7 @@ function pagina404() {
 <section class="cabeca-pagina cabeca-pagina--centro"><div class="limite">
   <p class="sobretitulo">Erro 404</p>
   <h1>Esta página foi levada pela maré</h1>
+  ${vento('vento--centro')}
   <p class="cabeca-pagina__lead">O endereço não existe ou mudou de lugar. Que tal voltar para a areia?</p>
   <div class="heroi__acoes"><a class="botao" href="/">Ir para o início</a><a class="botao botao--contorno" href="/suites">Ver suítes</a></div>
 </div></section>`,

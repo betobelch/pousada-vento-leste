@@ -19,14 +19,14 @@ const ARTES = [
   { arquivo: 'compartilhar.png', consulta: q({ tipo: 'compartilhar' }), width: 1200, height: 630 },
   ...ARTIGOS.flatMap((a) => [['16x9', 1600, 900], ['4x3', 1200, 900], ['1x1', 1080, 1080]].map(([r, w, h]) => (
     { arquivo: `artigos/${a.slug}-${r}.png`, consulta: q({ tipo: 'artigo', t: a.titulo, s: a.rotuloImagem }), width: w, height: h }))),
-  ...SUITES.map((s) => ({ arquivo: `suites/${s.id}.png`, consulta: q({ tipo: 'suite', c: s.cor }), width: 1200, height: 900 })),
+  ...SUITES.map((s) => ({ arquivo: `suites/${s.id}.png`, consulta: q({ tipo: 'suite', id: s.id }), width: 1200, height: 900 })),
 ];
 
-const nav = await abrirNavegador({ pasta: path.join(RAIZ, 'src', 'imagens'), portaSite: 8792, portaDepuracao: 9342 });
+const nav = await abrirNavegador({ pasta: path.join(RAIZ, 'src'), portaSite: 8792, portaDepuracao: 9342 });
 try {
   for (const a of ARTES) {
     await nav.tamanho({ width: a.width, height: a.height });
-    await nav.navegar(`/arte.html?${a.consulta}`);
+    await nav.navegar(`/imagens/arte.html?${a.consulta}`);
     const { buffer } = await nav.capturar({ width: a.width, alturaFixa: a.height, paginaInteira: false });
     writeFileSync(path.join(SAIDA, a.arquivo), buffer);
     console.log(`  ✓ img/${a.arquivo} (${a.width}×${a.height})`);

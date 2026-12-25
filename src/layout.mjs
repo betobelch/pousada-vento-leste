@@ -28,7 +28,7 @@ const ICONES = {
   seta: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
 };
 export const icone = (nome, classe = 'icone') =>
-  `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome]}</svg>`;
+  `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome]}</svg>`;
 
 export const marca = `<svg class="marca__simbolo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="#0e4f5f"/><circle cx="16" cy="13.5" r="5.5" fill="#f2b544"/><path d="M5 19.5c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 24.5c2-1.6 4.3-1.6 6.3 0s4.3 1.6 6.3 0 4.2-1.6 5.6 0" fill="none" stroke="#8fd0dc" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
@@ -98,7 +98,6 @@ export function faq({ itens, caminho, titulo = 'Perguntas frequentes', intro = '
   const html = `
 <section class="faq" id="perguntas-frequentes" aria-labelledby="faq-titulo">
   <div class="faq__cabeca">
-    <p class="sobretitulo">Dúvidas</p>
     <h2 id="faq-titulo">${esc(titulo)}</h2>
     ${intro ? `<p>${esc(intro)}</p>` : ''}
   </div>
@@ -218,6 +217,7 @@ ${pagina.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel
 <meta property="og:image:height" content="630">
 ${pagina.artigo ? `<meta property="article:published_time" content="${pagina.artigo.publicado}">\n<meta property="article:modified_time" content="${pagina.artigo.atualizado}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 ${blocos.map(blocoJsonLd).join('\n')}
 <script type="application/json" id="dados-bastidores">${jsonSeguro({ checklist, urlPublica: url(pagina.caminho), campanhaPadrao: 'verao-2027' }).replace(/\n\s*/g, '')}</script>
