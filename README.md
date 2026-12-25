@@ -1,44 +1,85 @@
-# Pousada Vento Leste (site demonstrativo de SEO técnico)
+<div align="center">
 
-Site de portfólio de uma pousada em Itacaré (BA) que mostra, funcionando, SEO técnico para hotelaria: dados da pousada em JSON-LD, FAQ, páginas de serviço com marcação (suítes com preço e passeios), três artigos otimizados para Google e assistentes de IA, pedido de reserva com UTM e conversão, sitemap e validação.
+# Pousada Vento Leste
 
-> ⚠️ **Pousada fictícia.** A pousada, as pessoas, os preços, os telefones (`90000-0000`), os e-mails (`.example`) e o endereço são inventados. Os artigos citam lugares reais de Itacaré, mas são conteúdo ilustrativo. Os formulários não enviam nada: os dados ficam só no navegador de quem testa.
+**Site demonstrativo de uma pousada fictícia em Itacaré (BA), com pedido de reserva e SEO técnico para hotelaria.**
 
-## O que a demo comprova
+![Node.js](https://img.shields.io/badge/Node.js-22+-0f4f5c) ![JavaScript](https://img.shields.io/badge/JavaScript-sem_framework-6b7058) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-b4532a)
 
-| Item | Onde ver |
-|---|---|
-| Dados da pousada em todo o site | `Organization` + `BedAndBreakfast` com endereço, check-in/out, quartos, comodidades, idiomas e faixa de preço (`src/layout.mjs` → `schemaInstitucional`). |
-| FAQ com dados estruturados em 4 páginas | Início, Suítes, Experiências e Reservas. Texto visível e `FAQPage` saem do mesmo dado. |
-| Páginas de serviço com marcação | `/suites`: `HotelRoom` + `Product` com capacidade, cama, área e `Offer` por diária. `/experiencias`: `ItemList` de `TouristTrip`. |
-| Três artigos otimizados | `/blog/...`: `BlogPosting` com autora, datas de publicação/atualização, imagens 16:9, 4:3 e 1:1, `BreadcrumbList`, “Resposta rápida” no topo, sumário e links internos. |
-| Pedido de reserva com UTM e conversão | `/reservas`: datas validadas (sem passado, saída depois da entrada), capacidade da suíte, estimativa ao vivo. GA4 recebe `generate_lead` com `value` em BRL; Meta recebe `Lead`. A origem (UTM) segue em campos ocultos. |
-| Sitemap, robots.txt e llms.txt | Gerados por `gerar.mjs`; nos artigos, o `lastmod` usa a data de atualização. |
-| Consentimento (LGPD) | GA4 com Consent Mode v2 e Pixel só depois do “Aceitar”. |
-| Validação | `ferramentas/validar.mjs` + botão “Testar no Google” no painel. |
+Português · [English](README.en.md) · [Ver o site](https://pousada-vento-leste.bittracos.workers.dev)
 
-**Painel “Bastidores do SEO”** (canto inferior esquerdo): lista do que foi entregue, blocos JSON-LD da página com checagens, eventos de medição em tempo real, origem gravada e gerador de links com UTM. É recurso só da demonstração.
+![Página inicial: título “Pousada em Itacaré, a 300 m da Praia da Ribeira”, consulta de datas e ilustração da praia ao pôr do sol](docs/inicio.webp)
 
-Ressalvas: o Google mostra FAQ em destaque só para sites de governo e saúde desde 2023 (a marcação continua útil para buscadores e IAs); em modo `demonstracao`, GA4 e Pixel não carregam: troque os IDs e o modo em `src/dados.mjs` para produção.
+</div>
 
-## Como usar
+A pousada, as pessoas, os preços, os telefones (`90000-0000`), os e-mails (`.example`) e o endereço são inventados. Os artigos citam lugares reais de Itacaré, mas são conteúdo ilustrativo. Os formulários não enviam nada: os dados ficam só no navegador de quem testa.
 
-Precisa só do [Node.js](https://nodejs.org) 22 ou mais novo. Não há dependências.
+## O problema
+
+Quem procura uma pousada quer ver a suíte, o preço e se há vaga, e os buscadores precisam ler as mesmas informações sem adivinhar. Quando preço, capacidade e endereço aparecem só no texto, ou diferentes em cada página, o site perde espaço para as agências de reserva.
+
+## A solução
+
+- **Reserva com estimativa:** datas validadas, capacidade da suíte respeitada e valor calculado na hora.
+- **Dados estruturados em todas as páginas:** `Organization` + `BedAndBreakfast` no site inteiro, `HotelRoom` + `Offer` nas suítes, `TouristTrip` nos passeios e `BlogPosting` nos artigos.
+- **FAQ em quatro páginas:** o texto visível e o `FAQPage` saem do mesmo dado, então não divergem.
+- **Medição com consentimento (LGPD):** GA4 e Pixel da Meta só depois do “Aceitar”, com a origem da visita (UTM) gravada no pedido.
+- **Painel “Bastidores do SEO”:** mostra, dentro do site, os blocos JSON-LD da página, os eventos de medição e um gerador de links com UTM. É recurso só da demonstração.
+- **Ilustrações próprias em SVG:** uma cena para o topo, uma para cada suíte e uma para cada artigo (`src/imagens/cenas.mjs`).
+
+| ![Suíte Mar com diária e comodidades](docs/suites.webp) | ![Pedido de reserva com estimativa](docs/reserva.webp) |
+| --- | --- |
+| ![Painel Bastidores do SEO](docs/bastidores.webp) | ![Três telas no celular](docs/celular.webp) |
+
+## Tecnologias
+
+Node.js sem dependências (gerador estático), HTML, CSS e JavaScript sem framework, JSON-LD (schema.org), SVG e Cloudflare Workers (arquivos estáticos). Fontes Bricolage Grotesque e DM Sans, hospedadas no próprio site.
+
+## Resultado
+
+Medido em 25/12/2026, no computador de desenvolvimento:
+
+- 10 páginas, 30 blocos JSON-LD e 9 endereços no sitemap, sem erros no validador do projeto.
+- 8 de 8 testes de fluxo aprovados: reserva, datas, capacidade, consentimento, painel e página 404.
+- Contraste WCAG AA nos 705 textos medidos; outros 38, sobre imagem ou degradê, foram conferidos só a olho.
+- Nenhuma página com rolagem lateral entre 320 e 1600 px.
+
+Uma ressalva: desde 2023 o Google mostra FAQ em destaque só para sites de governo e de saúde. A marcação ajuda buscadores e IAs a entender o conteúdo, mas não garante o destaque.
+
+## Como rodar
+
+Precisa só do [Node.js](https://nodejs.org) 22 ou mais novo. Não há nada para instalar.
 
 ```bash
 node gerar.mjs                 # gera o site em public/
 node servidor.mjs              # abre em http://localhost:8080
 node ferramentas/validar.mjs   # auditoria de SEO técnico
-node ferramentas/capturas.mjs  # capturas em capturas/ + testes do fluxo (usa Edge ou Chrome)
-node ferramentas/imagens.mjs   # refaz logo, capas dos artigos e imagens das suítes (cenas em src/imagens/cenas.mjs)
+node ferramentas/capturas.mjs  # capturas + testes do fluxo (usa Edge ou Chrome)
+node ferramentas/imagens.mjs   # refaz logo, capas dos artigos e imagens das suítes
 ```
 
-Roteiro sugerido: na página inicial, escolha datas e clique em **Consultar**; a reserva abre preenchida. Escolha o Bangalô, envie e abra **Bastidores → Medição e UTM** para ver o `generate_lead` com o valor estimado. Depois abra um artigo e mostre **Dados estruturados**.
+Para ver o fluxo completo: escolha datas na página inicial, clique em **Consultar**, envie o pedido e abra **Bastidores → Medição e UTM**.
 
-## No WordPress
+Os dados ficam em `src/dados.mjs`. Para produção, troque os IDs de medição, mude `medicao.modo` para `producao`, ajuste `SITE.url` e ligue o formulário a um serviço de envio. Publicação: `node gerar.mjs` e `npx wrangler deploy`.
 
-Suítes e passeios viram tipos de post (ACF ou Pods) com o JSON-LD no template; artigos usam o schema de artigo do Rank Math/Yoast com autora e imagens nas três proporções; o pedido de reserva vira um formulário (WPForms/Gravity) com campos ocultos de UTM; GA4 e Pixel via Site Kit ou GTM com plugin de consentimento.
+## Estrutura
 
-## Publicação
+```text
+gerar.mjs            gera public/ (páginas, sitemap, robots, llms.txt)
+servidor.mjs         servidor local
+src/dados.mjs        dados do negócio
+src/artigos.mjs      artigos do guia de viagem
+src/layout.mjs       head, cabeçalho, rodapé, FAQ e JSON-LD
+src/paginas.mjs      conteúdo das páginas e lista do painel
+src/estaticos/       CSS, JS, fontes, imagens e _headers
+src/imagens/         cenas SVG e modelo das imagens geradas
+ferramentas/         validador, capturas e gerador de imagens
+```
 
-Site estático em `public/`, com `wrangler.jsonc` pronto para Cloudflare Workers (`node gerar.mjs` e depois `npx wrangler deploy`). O endereço público está em `SITE.url` (`src/dados.mjs`).
+## Licença
+
+Código sob a licença [MIT](LICENSE). As fontes têm licença própria (SIL OFL), em `src/estaticos/fontes/`.
+
+---
+
+Feito por **Roberto Belchior** · [Bit & Traço](https://any.bittracos.workers.dev)
